@@ -5,7 +5,7 @@ from db import get_schema_ddl
 from main import generate_sql_node, execute_mysql_node, route_after_execution
 
 ROLE_PERMISSIONS: dict[str, list[str]] = {
-    "sales": ["customers", "orders", "products"],
+    "sales": ["customers", "orders", "products"], 
     "hr": ["payments"],
     "admin": ["*"],  # "*" grants access to all tables
 }
