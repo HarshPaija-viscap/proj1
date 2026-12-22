@@ -1,4 +1,6 @@
+streamlit
 python-dotenv
 pymysql>=1.2.4
 langgraph>=1.2.16
 langchain-google-genai
+pwdlib[argon2]
