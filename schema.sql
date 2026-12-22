@@ -24,15 +24,15 @@ CREATE TABLE orders (
     order_status ENUM('PENDING', 'COMPLETED', 'CANCELLED', 'REFUNDED') NOT NULL,
     order_date DATETIME NOT NULL,
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
-    FOREIGN KEY (product_id) REFERENCES products(product_id)
+    FOREIGN KEY (product_id) REFERENCES products(product_id) 
 );
 
 CREATE TABLE payments (
     payment_id INT AUTO_INCREMENT PRIMARY KEY,
-    order_id INT NOT NULL,
+    order_id INT NOT NULL DEFAULT 1,
     amount_cents INT NOT NULL,
     payment_method ENUM('CARD', 'UPI', 'BANK_TRANSFER', 'WALLET') NOT NULL,
     payment_status ENUM('PAID', 'FAILED', 'PENDING', 'REFUNDED') NOT NULL,
-    paid_at DATETIME NULL,                 -- NULL if payment failed or is still pending
+    paid_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );

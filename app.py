@@ -4,9 +4,11 @@ from main import agent_graph
 st.set_page_config(page_title="SQL Assistant", page_icon="🗄️", layout="centered")
 st.title("🗄️ Natural Language to SQL")
 
-question = st.text_input("Ask a question about your database:", placeholder="e.g. How many customers are in each country?")
+with st.form("query_form"):
+    question = st.text_input("Ask a question about your database:", placeholder="e.g. How many customers are in each country?")
+    submitted = st.form_submit_button("Run Query", type="primary")
 
-if st.button("Run Query", type="primary"):
+if submitted:
     if not question.strip():
         st.warning("Please enter a question.")
     else:
