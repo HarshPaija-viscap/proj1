@@ -127,8 +127,8 @@ builder.add_node("generate_sql", generate_sql_node)
 builder.add_node("execute_mysql", execute_mysql_node)
 
 builder.add_edge(START, "get_schema")
-builder.add_edge("get_schema", "generate_sql")
+builder.add_edge("get_schema", "generate_sql") 
 builder.add_edge("generate_sql", "execute_mysql")
 builder.add_conditional_edges("execute_mysql", route_after_execution)
 
-agent_graph = builder.compile()
+agent_graph = builder.compile() 
