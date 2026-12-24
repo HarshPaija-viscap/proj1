@@ -8,35 +8,57 @@ st.markdown(
     """
     <style>
     .stApp {
-        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-        color: #e2e8f0;
+        background-color: #faf9f6;
+        color: #1e293b;
     }
     [data-testid="stSidebar"] {
-        background-color: #0b1120;
-        border-right: 1px solid #334155;
+        background-color: #f1f5f9;
+        border-right: 1px solid #e2e8f0;
+    }
+    [data-testid="stForm"] {
+        background-color: #ffffff;
+        padding: 1.25rem;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .role-badge {
         display: inline-block;
         padding: 0.2rem 0.65rem;
         border-radius: 999px;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 600;
-        background: linear-gradient(90deg, #06b6d4, #6366f1);
-        color: #ffffff;
+        background-color: #eef2ff;
+        color: #4f46e5;
+        border: 1px solid #c7d2fe;
         text-transform: uppercase;
         letter-spacing: 0.04em;
     }
+    .perm-card {
+        background-color: #ffffff;
+        padding: 0.75rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+        color: #475569;
+    }
     .stButton > button[kind="primary"],
     .stFormSubmitButton > button[kind="primary"] {
-        background: linear-gradient(90deg, #06b6d4, #6366f1);
+        background-color: #4f46e5;
         border: none;
         color: #ffffff;
         border-radius: 8px;
         font-weight: 600;
     }
+    .stButton > button[kind="primary"]:hover,
+    .stFormSubmitButton > button[kind="primary"]:hover {
+        background-color: #4338ca;
+    }
     .stButton > button {
         border-radius: 8px;
-        border: 1px solid #334155;
+        border: 1px solid #cbd5e1;
+        background-color: #ffffff;
+        color: #1e293b;
     }
     </style>
     """,
@@ -79,7 +101,7 @@ with st.sidebar:
     st.markdown(f"**Role:** <span class='role-badge'>{role}</span>", unsafe_allow_html=True)
     st.divider()
     st.markdown("### 🔐 Permissions")
-    st.caption(ROLE_ACCESS_INFO.get(role, ""))
+    st.markdown(f"<div class='perm-card'>{ROLE_ACCESS_INFO.get(role, '')}</div>", unsafe_allow_html=True)
     st.divider()
     if st.button("Logout", use_container_width=True):
         del st.session_state["user"]
