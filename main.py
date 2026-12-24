@@ -8,7 +8,6 @@ load_dotenv()
 llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 MAX_RETRIES = 2
 
-
 class AgentState(TypedDict):
     question: str
     role: str
